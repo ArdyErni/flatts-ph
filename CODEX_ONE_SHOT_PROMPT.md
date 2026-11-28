@@ -1,0 +1,13 @@
+# Paste everything below into Codex in the repository root
+
+Build the FLATTS PH storefront MVP in this repository end-to-end in one implementation pass.
+
+Before coding, inspect the repository structure, package.json, existing tooling and assets. Read `AGENTS.md`, all documents in `docs/`, `data/mock-products.json`, and `design-preview.html` thoroughly. These files are the authoritative product and design handoff. Do not ask for questions already answered in them.
+
+Implement a production-quality **frontend demo**, **not** a production transactional store. Match the visual character and major layouts shown in `design-preview.html`, while implementing reusable React components, responsive styling, accessible interactions, and proper Next.js (or existing framework) routes. If the repository is empty, initialize Next.js App Router with TypeScript, Tailwind, lucide-react. Do not add backend/database/auth/payment services or scrape Shopee.
+
+Must build working catalog discovery (search, category, price range, sorting), working individual product pages, quantity and stock constraints using mock values, localStorage-backed cart, a cart summary, a multi-section demo checkout form with client-side validation only, and a demo confirmation that explicitly says no order/payment was processed. Do not persist any checkout PII. Add About, Contact, Shipping, Returns and Privacy informational pages with prominent owner-verification placeholders rather than fabricated business facts. Ensure navbar/header/footer/mobile designs are fully finished. Product art should use approved local assets if present; otherwise clear, attractive, typographic mock-cover artwork; do not hotlink third-party product photos.
+
+Use the documented color/typographic tokens. Ensure 375px, 768px, and 1440px layouts feel intentionally designed, not merely shrunk. Build skeleton/loading/empty/out-of-stock/no-results states as appropriate. Ensure all visible controls have meaningful behavior, not placeholder click handlers. Keep motion subtle and support reduced motion. Use SEO basics, accessible labels, semantic landmarks, alt text.
+
+Run all available appropriate checks (lint, typecheck, build and tests). If practical, inspect the site using browser screenshots at desktop and mobile and fix layout issues. Update the project README with run/build instructions and demo constraints. Leave the repo runnable and show a concise completion report with implemented routes, files changed, checks run, and exactly which future integrations/blockers remain before any real sale can be accepted. Do not claim an actual checkout or Shopee inventory migration occurred.

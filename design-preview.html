@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>FLATTS PH — Storefront design preview</title>
+<meta name="description" content="Interactive, no-backend bookstore design prototype for FLATTS PH. Sample products and no purchases processed."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,0,1;9..144,500,0,1;9..144,600,0,1;9..144,700,0,1&display=swap" rel="stylesheet"/>
+<style>
+:root{--ink:#1b2924;--pine:#234a3c;--deep:#18382e;--paper:#f8f6ef;--cream:#f0ebdd;--white:#fffefb;--copper:#cb6b43;--copper-dark:#ae4f2d;--sage:#c8d5c3;--muted:#65736b;--border:#dedcd1;--font-display:'Fraunces',Georgia,serif;--font-body:'DM Sans',Inter,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--font-body)}button,input,select{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}a{text-decoration:none;color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d58a46;outline-offset:3px}button:disabled{opacity:.46;cursor:not-allowed}img{max-width:100%}.shell{max-width:1240px;padding:0 26px;margin:0 auto}.skip{position:absolute;left:10px;top:-100px;background:white;z-index:999}.skip:focus{top:8px}.demo-strip{min-height:34px;background:var(--deep);color:#f6f2e8;display:flex;justify-content:center;align-items:center;gap:12px;padding:7px 16px;text-align:center;font-size:11px;letter-spacing:.13em;text-transform:uppercase}.demo-strip b{font-size:11px;color:#e5b085}.topbar{position:sticky;top:0;z-index:25;background:rgba(248,246,239,.97);border-bottom:1px solid #e6e3da;backdrop-filter:blur(18px)}.nav{height:88px;display:flex;align-items:center;gap:40px}.logo{display:flex;gap:12px;align-items:center;flex:none}.mark{width:42px;height:42px;background:var(--pine);border-radius:50%;display:grid;place-items:center;color:#ffedcb;font-family:Georgia,serif;font-size:26px;line-height:1}.logo-name{font-family:var(--font-display);font-size:27px;font-weight:700;letter-spacing:-1.5px;color:var(--deep)}.logo-name span{font:600 9px var(--font-body);letter-spacing:.19em;display:block;margin-top:-8px;color:var(--copper);text-align:center}.navlinks{display:flex;align-items:center;gap:30px;white-space:nowrap}.navlinks a{font-size:13px;font-weight:700;position:relative}.navlinks a:hover,.navlinks a.active{color:var(--copper-dark)}.header-right{display:flex;gap:18px;align-items:center;margin-left:auto}.searchbox{width:270px;position:relative}.searchbox input{width:100%;border:1px solid var(--border);background:#fffdf8;padding:13px 38px 13px 18px;border-radius:100px;font-size:12px;color:var(--ink)}.searchbox svg{position:absolute;right:14px;top:12px;color:var(--muted);pointer-events:none}.iconbtn{border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:4px;color:var(--ink);padding:8px;position:relative}.cartbadge{display:grid;place-items:center;background:var(--copper);color:white;font-weight:800;font-size:10px;min-width:17px;height:17px;border-radius:99px;position:absolute;right:0;top:0}.mobile-menu{display:none}.mobile-panel{display:none}.hero{padding:40px 0 62px}.hero-wrap{min-height:490px;background:#e9ebdf;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:51% 49%}.hero-content{padding:76px 46px 54px 68px;position:relative;z-index:2}.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--copper-dark);display:flex;align-items:center;gap:11px;margin-bottom:22px}.eyebrow:before{content:'';display:inline-block;width:30px;height:1px;background:currentColor}.hero h1{font-family:var(--font-display);font-size:clamp(45px,5.1vw,74px);line-height:1.02;letter-spacing:-3.2px;font-weight:500;margin:0 0 26px;max-width:650px}.hero h1 em{color:var(--pine);font-style:italic}.hero p{color:#56665c;max-width:420px;font-size:15px;line-height:1.85;margin:0 0 33px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 21px;border:1px solid transparent;border-radius:8px;font-size:13px;font-weight:800;transition:transform .18s,background .18s}.btn:hover{transform:translateY(-2px)}.btn.primary{background:var(--copper);color:white}.btn.primary:hover{background:var(--copper-dark)}.btn.dark{background:var(--pine);color:white}.btn.outline{border-color:#bccac1;color:var(--pine);background:transparent}.btn.textbtn{padding-left:0;background:transparent;color:var(--pine)}.hero-actions{display:flex;gap:15px;flex-wrap:wrap}.hero-art{background:radial-gradient(circle at 70% 43%,#3f6857 0%,#234738 54%,#19372e 100%);position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;min-height:470px}.hero-art:before{content:'';position:absolute;border:1px solid #ffffff1b;border-radius:50%;width:590px;height:590px;top:-130px;right:-160px}.hero-art:after{content:'';position:absolute;bottom:47px;left:8%;right:8%;height:19px;background:#0d271d63;filter:blur(14px);border-radius:50%;z-index:0}.hero-stamp{position:absolute;top:32px;right:32px;color:#ffdd9e;border:1px solid #afbd91;border-radius:50%;width:98px;height:98px;display:grid;place-items:center;text-align:center;transform:rotate(12deg);font:600 13px/1.25 var(--font-display);z-index:4}.hero-books{position:relative;width:100%;height:390px}.hero-book{position:absolute;bottom:25px;width:194px;height:294px;box-shadow:9px 12px 0 #142e23,16px 23px 25px #0b221d75;border-radius:2px 6px 6px 2px;transform-origin:bottom center}.hero-book .cover{width:100%;height:100%}.hero-book.one{left:9%;transform:rotate(-17deg);z-index:2}.hero-book.two{left:34%;transform:rotate(-3deg) translateY(-20px);z-index:3}.hero-book.three{left:60%;transform:rotate(12deg);z-index:2}.service-row{display:flex;justify-content:space-between;gap:24px;border-bottom:1px solid var(--border);padding:0 0 30px;margin-bottom:76px}.service{display:flex;align-items:center;gap:13px;font-size:12px;color:var(--muted)}.service strong{display:block;color:var(--ink);font-size:13px}.service-icon{font-size:25px;color:var(--pine);font-family:Georgia,serif}.section{padding:0 0 87px}.section-header{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:27px}.overline{font-size:11px;letter-spacing:.18em;font-weight:800;text-transform:uppercase;color:var(--copper-dark);display:block;margin-bottom:11px}.section h2,.shop-head h1,.page-head h1{font:500 clamp(31px,3.3vw,45px)/1.1 var(--font-display);letter-spacing:-1.45px;margin:0}.section-desc{margin:10px 0 0;font-size:14px;color:var(--muted)}.link-arrow{font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:8px;color:var(--pine);white-space:nowrap}.link-arrow:hover{color:var(--copper-dark)}.categories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.cat-card{display:flex;min-width:0;flex-direction:column;align-items:center;gap:14px;padding:26px 12px 19px;border:1px solid var(--border);border-radius:12px;background:#fffdf8;transition:transform .2s,border-color .2s;cursor:pointer;text-align:center}.cat-card:hover{transform:translateY(-3px);border-color:#a4b7a6}.cat-art{width:112px;height:111px;border-radius:50%;display:grid;place-items:center;overflow:hidden;position:relative;font-size:50px;font-family:Georgia,serif}.cat-art:after{content:'';position:absolute;width:68px;height:75px;border:3px solid currentColor;opacity:.15;border-radius:5px;transform:rotate(-17deg);top:16px;left:23px}.cat-card span:last-child{font-size:12px;font-weight:800;line-height:1.32}.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.product-card{min-width:0;overflow:hidden;background:var(--white);border:1px solid #e7e5dc;border-radius:13px;transition:transform .2s,border-color .2s,box-shadow .2s;display:flex;flex-direction:column}.product-card:hover{transform:translateY(-4px);border-color:#c7cfc0;box-shadow:0 10px 25px #1e32240c}.product-cover-area{height:269px;background:#edece2;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;overflow:hidden}.product-cover-area:after{content:'';position:absolute;bottom:18px;left:18%;right:18%;height:13px;background:#43534327;border-radius:50%;filter:blur(7px)}.cover{width:162px;height:224px;position:relative;border-radius:2px 6px 6px 2px;box-shadow:7px 8px 0 #18241d20,12px 12px 22px #1d322229;display:flex;flex-direction:column;justify-content:space-between;text-align:center;padding:22px 13px 17px;overflow:hidden;color:var(--cover-ink,#fff4e7);background:var(--cover-bg,#25483b);isolation:isolate}.cover:before{content:'';position:absolute;inset:0 auto 0 0;width:9px;background:linear-gradient(90deg,#0003,transparent);z-index:2}.cover:after{content:'';position:absolute;width:115px;height:115px;border:1px solid currentColor;opacity:.25;border-radius:100%;right:-33px;bottom:38px;z-index:-1}.cover-mark{letter-spacing:.27em;text-transform:uppercase;font:700 8px var(--font-body);opacity:.85}.cover-title{font:600 26px/1.06 var(--font-display);letter-spacing:-.9px;text-wrap:balance;overflow-wrap:break-word}.cover-title.long{font-size:19px}.cover-author{font:600 10px/1.3 var(--font-body);letter-spacing:.09em;text-transform:uppercase}.theme-terra{--cover-bg:linear-gradient(155deg,#803a30,#bc7450 55%,#e1b38b);--cover-ink:#fff0d3}.theme-forest{--cover-bg:linear-gradient(145deg,#183f32,#577e65);--cover-ink:#f4ecd0}.theme-blue{--cover-bg:linear-gradient(145deg,#325c7e,#769ec0);--cover-ink:#f7eee8}.theme-sapphire{--cover-bg:linear-gradient(155deg,#122c4b,#315f82 60%,#6e90a1);--cover-ink:#eef5e7}.theme-grape{--cover-bg:linear-gradient(140deg,#342442,#836178);--cover-ink:#ffe1d9}.theme-rose{--cover-bg:linear-gradient(155deg,#7e4057,#b57b7a);--cover-ink:#fff0e5}.theme-violet{--cover-bg:linear-gradient(145deg,#6d4b87,#ad9bba);--cover-ink:#ffedcf}.theme-lotus{--cover-bg:linear-gradient(150deg,#eff1e8,#c9e2c6);--cover-ink:#244036}.theme-linen{--cover-bg:linear-gradient(140deg,#fbf1de,#e3c5b3);--cover-ink:#a53d56}.theme-mint{--cover-bg:linear-gradient(150deg,#d8e9d6,#88a899);--cover-ink:#345347}.theme-night{--cover-bg:linear-gradient(150deg,#2b3041,#536481);--cover-ink:#eff0e9}.theme-stone{--cover-bg:linear-gradient(140deg,#7b8983,#bdbaa9);--cover-ink:#fffdf7}.theme-aqua{--cover-bg:linear-gradient(145deg,#087d91,#49afbd);--cover-ink:#effaf5}.theme-plum{--cover-bg:linear-gradient(150deg,#4a2c59,#86638f);--cover-ink:#fdeaf9}.theme-gold{--cover-bg:linear-gradient(160deg,#a47530,#e4c68c);--cover-ink:#fff9e6}.theme-maroon{--cover-bg:linear-gradient(145deg,#6b2332,#ab5055);--cover-ink:#ffedcd}.theme-teal{--cover-bg:linear-gradient(145deg,#225d64,#6aa3a0);--cover-ink:#eef5e7}.theme-blush{--cover-bg:linear-gradient(145deg,#e6bbc1,#c9717e);--cover-ink:#5d2838}.cover-ornament{height:1px;width:35px;background:currentColor;opacity:.55;margin:11px auto}.product-ribbon{position:absolute;top:13px;left:13px;z-index:1;background:#fdf9ec;color:#9b6346;border:1px solid #e9d6c7;border-radius:50px;padding:5px 9px;font-weight:800;font-size:9px;letter-spacing:.04em}.product-body{padding:19px 17px 17px;display:flex;flex:1;flex-direction:column}.product-category{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#829387}.product-name{font-size:15px;font-weight:800;line-height:1.43;margin:8px 0 4px;min-height:43px;cursor:pointer}.product-name:hover{text-decoration:underline}.product-author{font-size:12px;color:var(--muted);margin:0 0 18px;min-height:19px}.product-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px}.price{font-family:var(--font-display);font-size:23px;font-weight:650;letter-spacing:-.6px;color:#273e31}.add-btn{background:var(--pine);color:white;border:0;border-radius:8px;width:36px;height:36px;font-size:24px;display:grid;place-items:center}.add-btn:hover{background:var(--copper-dark)}.add-btn:disabled{background:#a9aca2}.mini-caption{display:block;font-size:11px;color:var(--muted);margin-top:8px}.quote-band{background:#e8ebdf;margin:0 0 86px}.quote-inner{display:grid;grid-template-columns:1fr 1fr;min-height:350px}.quote-copy{padding:60px 80px 55px 0;display:flex;flex-direction:column;justify-content:center}.quote-copy h2{font:500 42px/1.13 var(--font-display);letter-spacing:-1.4px;margin:10px 0 17px}.quote-copy p{max-width:450px;color:var(--muted);line-height:1.85}.quote-img{display:flex;justify-content:center;align-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,#e4d3bb,#cebda2);position:relative}.quote-img .cover{transform:rotate(-13deg) translateX(-48px);height:240px;width:170px}.quote-img .second{transform:rotate(9deg) translateX(26px);margin-left:-50px}.newsletter{background:var(--pine);color:#f7f4e8;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:34px 43px;margin:0 auto 82px}.newsletter h3{font:500 30px var(--font-display);margin:0 0 5px}.newsletter p{color:#dae6dc;margin:0;font-size:13px}.newsletter .btn{background:#f7ede2;color:var(--deep)}.footer{background:var(--deep);color:#ecf3e8;padding:65px 0 28px}.footergrid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1.3fr;gap:54px;padding-bottom:55px}.footer .logo-name{color:#fff9eb}.footer .mark{background:#e3b789;color:var(--deep)}.footer p{max-width:340px;color:#a9bcb0;line-height:1.8;font-size:13px}.footer h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 18px}.footer-links{display:flex;flex-direction:column;gap:12px;color:#b8c8bd;font-size:13px}.footer-links a:hover{color:white}.footerbottom{border-top:1px solid #ffffff2c;padding-top:22px;display:flex;justify-content:space-between;color:#9fb5a8;font-size:11px;gap:25px}
+/* Shop view */
+.hidden{display:none!important}.shop-wrap{padding:44px 0 105px}.bread{font-size:12px;color:#7b887c;margin-bottom:24px}.shop-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:32px;gap:24px}.shop-head p{color:var(--muted);font-size:14px;margin:9px 0 0}.sort{display:flex;align-items:center;gap:12px;font-size:12px}.sort select{padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--white);min-width:165px}.shop-grid{display:grid;grid-template-columns:225px 1fr;gap:42px}.filter-sidebar{border-top:1px solid var(--border);padding-top:21px}.filter-sidebar h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 19px}.filter-item{display:block;padding:8px 0;font-size:13px;color:#596b5f;cursor:pointer;border:0;background:none;text-align:left;width:100%}.filter-item.selected{font-weight:800;color:var(--copper-dark)}.sidebar-sep{border:0;border-top:1px solid var(--border);margin:24px 0}.price-range{width:100%;accent-color:var(--pine)}.filter-count{font-size:12px;color:var(--muted)}.catalog-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.catalog-products .product-cover-area{height:245px}.catalog-products .cover{width:152px;height:211px}.mobile-filters{display:none}.empty{text-align:center;border:1px dashed var(--border);padding:70px 20px;border-radius:14px;background:#fffdf8}.empty h3{font:500 29px var(--font-display);margin:0 0 10px}.empty p{color:var(--muted)}
+/* overlay cart and dialogs */
+.backdrop{position:fixed;inset:0;background:#0c1c15a8;z-index:70;display:none}.backdrop.show{display:block}.drawer{position:fixed;z-index:75;right:0;top:0;bottom:0;background:var(--paper);width:min(460px,100vw);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-12px 0 40px #081c152b}.drawer.open{transform:translateX(0)}.drawer-head{padding:24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}.drawer-head h2{font:500 28px var(--font-display);margin:0}.closebtn{border:0;background:transparent;font-size:26px;line-height:1;padding:8px}.drawer-items{padding:19px 24px;overflow:auto;flex:1}.cartline{display:flex;gap:15px;padding:18px 0;border-bottom:1px solid var(--border)}.cartline .cover{width:75px;height:103px;flex:none;padding:8px 5px}.cartline .cover-title{font-size:11px}.cartline .cover-title.long{font-size:10px}.cartline .cover-mark,.cartline .cover-author{font-size:5px}.cartline strong{display:block;font-size:14px;line-height:1.35}.cartline small{display:block;color:var(--muted);font-size:11px;margin:4px 0}.qty{display:flex;align-items:center;gap:14px;margin-top:10px}.qty button{width:29px;height:29px;background:#fff;border:1px solid var(--border);border-radius:6px}.remove{font-size:11px;border:0;background:none;color:var(--copper-dark);margin-left:auto;text-decoration:underline}.drawer-foot{padding:22px 24px 27px;border-top:1px solid var(--border);background:#fffcf7}.subtotal{display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px}.drawer-foot small{display:block;color:var(--muted);margin-bottom:17px}.full{width:100%}.dialog{position:fixed;z-index:80;top:50%;left:50%;transform:translate(-50%,-47%);background:var(--paper);border-radius:16px;box-shadow:0 20px 55px #0d281c55;max-height:90vh;overflow:auto;display:none;width:min(840px,calc(100vw - 28px))}.dialog.open{display:block}.dialog-top{display:flex;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}.dialog-top strong{letter-spacing:.1em;font-size:11px;text-transform:uppercase;color:var(--muted)}.quickview{display:grid;grid-template-columns:43% 57%;min-height:440px}.quick-art{background:#e6e9dd;display:flex;align-items:center;justify-content:center;padding:30px}.quick-art .cover{width:215px;height:300px}.quick-info{padding:44px 34px}.quick-info h2{font:500 39px/1.1 var(--font-display);margin:8px 0 12px}.quick-info p{color:var(--muted);font-size:13px;line-height:1.8}.quick-info .price{font-size:32px;margin:22px 0 10px}.demo-note{background:#f0e9d9;border-left:3px solid var(--copper);padding:10px 13px;color:#725d49;font-size:12px;margin-top:20px}.checkout-dialog{width:min(840px,calc(100vw - 24px))}.checkout-content{padding:25px 32px 34px}.checkout-content h2{font:500 35px var(--font-display);margin:0 0 9px}.checkout-content p{color:var(--muted);font-size:13px;margin:0 0 23px}.checkout-grid{display:grid;grid-template-columns:1.3fr .75fr;gap:30px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}.field label{font-size:11px;font-weight:700;color:#4a5c4f}.field input{width:100%;border:1px solid #d9d9cb;background:#fffdf8;border-radius:8px;padding:11px;font-size:13px}.field.wide{grid-column:1/-1}.checkout-total{background:#e9ede2;padding:23px;border-radius:12px;align-self:start}.checkout-total h3{font:500 23px var(--font-display);margin:0 0 17px}.checkout-total p{display:flex;justify-content:space-between;margin:7px 0;font-size:12px;color:var(--muted)}.checkout-total hr{border:0;border-top:1px solid #cdd7c8;margin:15px 0}.demo-confirm{text-align:center;padding:60px 30px 68px}.demo-confirm .checkmark{width:72px;height:72px;margin:0 auto 20px;border-radius:50%;background:#d9e8d5;color:var(--pine);display:grid;place-items:center;font-size:34px}.demo-confirm h2{font:500 39px var(--font-display);margin:0 0 12px}.demo-confirm p{max-width:490px;margin:0 auto 24px;color:var(--muted);line-height:1.8}.toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,30px);z-index:100;background:var(--deep);color:white;border-radius:9px;padding:12px 20px;box-shadow:0 10px 28px #173c2c35;font-size:13px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}.generic{min-height:55vh;padding:75px 0 100px;max-width:860px}.generic h1{font:500 56px/1.1 var(--font-display);margin:10px 0 23px}.generic p{color:var(--muted);line-height:1.9;max-width:660px}.generic .demo-note{max-width:690px}
+@media(max-width:1150px){.nav{gap:24px}.navlinks{gap:18px}.searchbox{width:220px}.hero-content{padding-left:48px}.hero-book{width:165px;height:260px}.products{gap:14px}.product-cover-area{height:238px}.cover{width:142px;height:200px}.categories{gap:10px}.cat-art{width:94px;height:94px}}
+@media(max-width:920px){.navlinks{display:none}.nav{height:72px;gap:12px}.mobile-menu{display:inline-flex}.mobile-panel.open{display:flex;flex-direction:column;gap:13px;padding:15px 25px 25px;border-top:1px solid var(--border)}.mobile-panel a{font-weight:700;font-size:14px}.hero-wrap{grid-template-columns:1fr 1fr;min-height:430px}.hero-content{padding:55px 27px 36px 35px}.hero h1{font-size:50px}.hero p{font-size:13px}.hero-art{min-height:420px}.hero-books{transform:scale(.8)}.hero-stamp{transform:scale(.75) rotate(12deg);right:10px;top:10px}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.shop-grid{grid-template-columns:175px 1fr;gap:22px}.catalog-products{grid-template-columns:repeat(2,minmax(0,1fr))}.footergrid{grid-template-columns:1.5fr 1fr 1fr;gap:24px}.footergrid>div:last-child{grid-column:1/-1}.quote-copy{padding-right:30px}}
+@media(max-width:650px){.shell{padding:0 16px}.demo-strip{font-size:9px;letter-spacing:.07em}.demo-strip b{font-size:9px}.nav{height:66px;gap:10px}.logo-name{font-size:23px}.mark{width:34px;height:34px;font-size:22px}.searchbox{display:none}.header-right{gap:4px}.hero{padding:18px 0 30px}.hero-wrap{grid-template-columns:1fr}.hero-content{padding:39px 24px 28px}.hero h1{font-size:46px;letter-spacing:-2px}.hero p{font-size:13px;margin-bottom:23px}.hero-art{min-height:320px}.hero-books{height:300px;transform:scale(.75);transform-origin:center center}.hero-book{bottom:4px}.hero-stamp{z-index:5}.btn{font-size:12px;padding:12px 15px}.service-row{gap:12px;display:grid;grid-template-columns:1fr 1fr;padding-bottom:21px;margin-bottom:45px}.service:last-child{grid-column:1/-1}.service{font-size:10px}.service strong{font-size:11px}.service-icon{font-size:22px}.section{padding-bottom:58px}.section-header{margin-bottom:20px}.section h2{font-size:34px}.section-desc{font-size:12px}.link-arrow{font-size:12px}.categories{grid-template-columns:repeat(3,1fr);gap:9px}.cat-card{padding:14px 5px 12px;gap:10px}.cat-art{width:72px;height:72px;font-size:32px}.cat-art:after{width:35px;height:42px;left:16px;top:12px}.cat-card span:last-child{font-size:10px}.products,.catalog-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-cover-area,.catalog-products .product-cover-area{height:190px}.cover,.catalog-products .cover{width:114px;height:157px;padding:15px 8px 10px}.cover-title{font-size:18px}.cover-title.long{font-size:14px}.cover-mark,.cover-author{font-size:6px}.product-body{padding:12px 10px}.product-category{font-size:8px}.product-name{font-size:12px;min-height:51px;margin:6px 0}.product-author{font-size:10px;min-height:30px;margin-bottom:8px}.price{font-size:19px}.add-btn{width:31px;height:31px}.product-ribbon{font-size:7px;top:7px;left:7px}.quote-band{margin-bottom:50px}.quote-inner{grid-template-columns:1fr}.quote-copy{padding:46px 5px}.quote-copy h2{font-size:34px}.quote-img{min-height:280px}.newsletter{margin-bottom:50px;padding:24px;display:block}.newsletter h3{font-size:25px}.newsletter .btn{margin-top:20px}.footer{padding-top:48px}.footergrid{grid-template-columns:1fr 1fr;gap:30px}.footergrid>div:first-child{grid-column:1/-1}.footergrid>div:last-child{grid-column:1/-1}.footerbottom{display:block}.footerbottom span{display:block;margin-bottom:7px}.shop-wrap{padding:28px 0 60px}.shop-head{display:block}.shop-head h1{font-size:38px}.sort{justify-content:space-between;margin-top:20px}.shop-grid{display:block}.filter-sidebar{display:none}.mobile-filters{display:block;margin-bottom:16px}.mobile-filters select{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;background:#fff}.quickview{grid-template-columns:1fr}.quick-art{padding:20px;min-height:220px}.quick-art .cover{width:122px;height:175px}.quick-info{padding:22px}.quick-info h2{font-size:30px}.dialog{max-height:92vh}.checkout-content{padding:20px}.checkout-grid{grid-template-columns:1fr}.checkout-content h2{font-size:29px}.field-grid{grid-template-columns:1fr}.field.wide{grid-column:1}.generic{padding-top:40px}.generic h1{font-size:42px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to main content</a>
+<div class="demo-strip"><b>✧ DESIGN CONCEPT</b><span>Demo storefront · Sample products and prices · No orders or payments processed</span></div>
+<header class="topbar">
+<div class="shell nav">
+<a class="logo" href="#home" aria-label="FLATTS PH home"><span class="mark">✦</span><span class="logo-name">flatts<span>PH BOOKSTORE</span></span></a>
+<nav class="navlinks" aria-label="Primary navigation"><a href="#home" id="navHome" class="active">Home</a><a href="#shop" id="navShop">All books</a><a href="#shop/philippine-literature">Filipino literature</a><a href="#shop/book-collections">Book bundles</a><a href="#about">Our story</a></nav>
+<div class="header-right"><label class="searchbox"><input id="headerSearch" placeholder="Search books, authors..." aria-label="Search books and authors"/><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="7.4"/><path d="m16.4 16.4 5 5"/></svg></label><button class="iconbtn" aria-label="Search" id="searchIcon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.8" cy="10.8" r="7.4"/><path d="m16.4 16.4 5 5"/></svg></button><button class="iconbtn" id="cartIcon" aria-label="Open book bag"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 9V6a3 3 0 1 1 6 0v3"/></svg><span class="cartbadge" id="cartCount">0</span></button><button class="iconbtn mobile-menu" id="menuToggle" aria-label="Toggle menu" aria-expanded="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+</div>
+<nav class="mobile-panel shell" id="mobilePanel" aria-label="Mobile navigation"><a href="#home">Home</a><a href="#shop">All books</a><a href="#shop/philippine-literature">Filipino literature</a><a href="#shop/book-collections">Book bundles</a><a href="#about">Our story</a></nav>
+</header>
+<main id="main"><div id="homeView">
+<div class="shell hero"><div class="hero-wrap"><div class="hero-content"><div class="eyebrow">A little bookstore for every reader</div><h1>Good books.<br/><em>Great finds.</em><br/>New chapters.</h1><p>From Filipino classics to contemporary favorites, discover stories worth holding on to — all on one thoughtfully curated shelf.</p><div class="hero-actions"><a class="btn primary" href="#shop">Explore the shelves <span aria-hidden="true">↗</span></a><a class="btn outline" href="#shop/philippine-literature">Filipino literature <span aria-hidden="true">→</span></a></div></div><div class="hero-art"><div class="hero-stamp">FOR THE<br/>LOVE OF<br/>READING<br/>✳</div><div class="hero-books" id="heroBooks"></div></div></div></div>
+<div class="shell"><div class="service-row"><div class="service"><span class="service-icon">✧</span><div><strong>Stories for every shelf</strong><span>From classics to contemporary fiction</span></div></div><div class="service"><span class="service-icon">▥</span><div><strong>Collections & bundles</strong><span>Discover reads that belong together</span></div></div><div class="service"><span class="service-icon">♡</span><div><strong>Made for book lovers</strong><span>A focused, distraction-free shop preview</span></div></div></div>
+<section class="section" aria-labelledby="catTitle"><div class="section-header"><div><span class="overline">Browse by shelf</span><h2 id="catTitle">Follow your curiosity.</h2><p class="section-desc">A good next read can start anywhere.</p></div><a class="link-arrow" href="#shop">All collections ↗</a></div><div class="categories" id="categories"></div></section>
+<section class="section" aria-labelledby="featuredTitle"><div class="section-header"><div><span class="overline">Handpicked from the shelves</span><h2 id="featuredTitle">Books worth a closer look.</h2><p class="section-desc">A little of everything, for every kind of reader.</p></div><a href="#shop" class="link-arrow">View all books ↗</a></div><div class="products" id="featuredGrid"></div><span class="mini-caption">Sample listing names/prices and conceptual cover illustrations — verify before publishing.</span></section></div>
+<div class="quote-band"><div class="shell quote-inner"><div class="quote-copy"><span class="overline">More than a book listing</span><h2>Some stories deserve<br/>a place on your shelf.</h2><p>Explore beloved classics, curious discoveries, and book bundles. FLATTS PH is building a calmer way to browse the books you love.</p><a href="#about" class="link-arrow">Get to know FLATTS PH ↗</a></div><div class="quote-img" id="storyArt"></div></div></div>
+<div class="shell"><section class="section" aria-labelledby="arrivalTitle"><div class="section-header"><div><span class="overline">Fresh to the collection</span><h2 id="arrivalTitle">The latest arrivals.</h2><p class="section-desc">Your next discovery could be waiting here.</p></div><a class="link-arrow" href="#shop">Browse books ↗</a></div><div class="products" id="newGrid"></div></section>
+<div class="newsletter"><div><h3>Your next favorite book is out there.</h3><p>Have a look through the shelves and see what catches your eye.</p></div><a href="#shop" class="btn">Find your next read ↗</a></div>
+</div></div>
+<div id="shopView" class="hidden"><div class="shell shop-wrap"><div class="bread"><a href="#home">Home</a> / Shop all books</div><div class="shop-head"><div><span class="overline">The FLATTS collection</span><h1 id="shopTitle">Browse all books.</h1><p id="resultCount">A shelf full of discoveries.</p></div><div class="sort"><label for="sortSelect">Sort by</label><select id="sortSelect"><option value="featured">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="title">Title: A to Z</option></select></div></div><div class="shop-grid"><aside class="filter-sidebar"><h3>Shop by category</h3><div id="filterList"></div><hr class="sidebar-sep"/><h3>Maximum price</h3><input type="range" class="price-range" min="149" max="6000" step="1" value="6000" id="priceSlider" aria-label="Maximum price"/><div class="filter-count" id="priceLabel">Any price</div><button class="filter-item" id="clearFilters" style="text-decoration:underline;margin-top:15px">Clear all filters</button></aside><div><div class="mobile-filters"><label for="mobileCategory" class="overline">Filter category</label><select id="mobileCategory"></select></div><div class="catalog-products" id="allGrid"></div><div class="empty hidden" id="noResults"><h3>No books found on this shelf.</h3><p>Try a different search or explore all books.</p><a class="btn dark" href="#shop">See all books</a></div></div></div></div></div>
+<div id="genericView" class="hidden"><section class="shell generic" id="genericContent"></section></div>
+</main>
+<footer class="footer"><div class="shell"><div class="footergrid"><div><a class="logo" href="#home"><span class="mark">✦</span><span class="logo-name">flatts<span>PH BOOKSTORE</span></span></a><p>Good stories, great finds, and a little more room for reading. A frontend-only store concept for FLATTS PH.</p></div><div><h4>Discover</h4><nav class="footer-links"><a href="#shop">All books</a><a href="#shop/philippine-literature">Filipino literature</a><a href="#shop/book-collections">Collections</a><a href="#shop/poetry">Poetry</a></nav></div><div><h4>About the shop</h4><nav class="footer-links"><a href="#about">Our story</a><a href="#contact">Contact</a><a href="#shipping">Shipping info</a><a href="#returns">Returns</a></nav></div><div><h4>Good to know</h4><nav class="footer-links"><a href="#privacy">Privacy notice</a><a href="https://shopee.ph/flattsph" target="_blank" rel="noopener noreferrer">Original Shopee shop ↗</a></nav><p style="font-size:11px">Business details and policies must be verified before real launch.</p></div></div><div class="footerbottom"><span>© 2026 FLATTS PH · Storefront concept only</span><span>Demo prices & artwork · No real transactions · No customer data saved</span></div></div></footer>
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping bag" aria-modal="true" role="dialog"><div class="drawer-head"><h2>Your book bag <span id="cartHeadCount">(0)</span></h2><button class="closebtn" id="cartClose" aria-label="Close bag">×</button></div><div class="drawer-items" id="cartItems"></div><div class="drawer-foot" id="cartFoot"></div></aside>
+<section class="dialog" id="productDialog" aria-label="Book details" aria-modal="true" role="dialog"><div class="dialog-top"><strong>Book details · Mock listing</strong><button class="closebtn" id="productClose" aria-label="Close book details">×</button></div><div class="quickview" id="quickview"></div></section>
+<section class="dialog checkout-dialog" id="checkoutDialog" aria-label="Demo checkout" aria-modal="true" role="dialog"><div class="dialog-top"><strong>FLATTS PH · Checkout preview only</strong><button class="closebtn" id="checkoutClose" aria-label="Close checkout">×</button></div><div class="checkout-content" id="checkoutContent"></div></section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+// Inline sample data keeps this file usable by double-clicking without a web server.
+const products = [
+  {
+    "id": "noli-el-fili-set",
+    "slug": "noli-el-fili-set",
+    "title": "Noli Me Tangere & El Filibusterismo Book Set",
+    "author": "José Rizal",
+    "categoryId": "philippine-literature",
+    "pricePHP": 6000,
+    "featured": true,
+    "isNewArrival": false,
+    "stock": 3,
+    "coverTheme": "terra",
+    "badge": "Collector’s pick",
+    "description": "Sample listing for Noli Me Tangere & El Filibusterismo Book Set. Exact edition, book condition, quantity, authenticity and bundle inclusions must be confirmed with FLATTS PH before this can be sold through a real website.",
+    "condition": "Unverified — check listing",
+    "edition": "To be confirmed"
+  },
+  {
+    "id": "kristin-hannah-collection",
+    "slug": "kristin-hannah-collection",
+    "title": "Kristin Hannah Book Collection",
+    "author": "Kristin Hannah",
+    "categoryId": "book-collections",
+    "pricePHP": 1200,
+    "featured": true,
+    "isNewArrival": false,
+    "stock": 5,
+    "coverTheme": "forest",
+    "badge": "Book bundle",
+    "description": "Sample listing for Kristin Hannah Book Collection. Exact edition, book condition, quantity, authenticity and bundle inclusions must be confirmed with FLATTS PH before this can be sold through a real website.",
+    "condition": "Unverified — check listing",
+    "edition": "To be confirmed"
+  },
+  {
+    "id": "taylor-jenkins-reid-collection",
+    "slug": "taylor-jenkins-reid-collection",
+    "title": "Taylor Jenkins Reid Book Collection",
+    "author": "Taylor Jenkins Reid",
+    "categoryId": "book-collections",
+    "pricePHP": 1200,
+    "featured": true,
+    "isNewArrival": false,
+    "stock": 7,
+    "coverTheme": "blue",
+    "badge": "Book bundle",
+    "description": "Sample listing for Taylor Jenkins Reid Book Collection. Exact edition, book condition, quantity, authenticity and bundle inclusions must be confirmed with FLATTS PH before this can be sold through a real website.",
+    "condition": "Unverified — check listing",
+    "edition": "To be confirmed"
+  },
+  {
+    "id": "the-wish",
+    "slug": "the-wish",
+    "title": "The Wish",
+    "author": "Nicholas Sparks",
+    "categoryId": "fiction",
+    "pricePHP": 1100,
+    "featured": true,
+    "isNewArrival": false,
+    "stock": 4,
+    "coverTheme": "sapphire",
+    "badge": "A reader favorite",
+    "description": "Sample listing for The Wish. Exact edition, book condition, quantity, authenticity and bundle inclusions must be confirmed with FLATTS PH before this can be sold through a real website.",
+    "condition": "Unverified — check listing",
+    "edition": "To be confirmed"
+  },
+  {
+    "id": "leigh-bardugo-collection",
+    "slug": "leigh-bardugo-collection",
+    "title": "Leigh Bardugo Book Collection",
+    "author": "Leigh Bardugo",
+    "categoryId": "book-collections",
+    "pricePHP": 900,
+    "featured": true,
+    "isNewArrival": false,
+    "stock": 6,
+    "coverTheme": "grape",
+    "badge": "Book bundle",
+    "description": "Sample listing for Leigh Bardugo Book Collection. Exact edition, book condition, quantity, authenticity and bundle inclusions must be confirmed with FLATTS PH before this can be sold through a real website.",
+    "condition": "Unverified — check listing",
+    "edition": "To be confirmed"
+  },
+  {
+    "id": "colleen-hoover-collection",
+    "slug": "colleen-hoover-collection",
+    "title": "Colleen Hoover Book Collection (28-title listing)",
+    "author": "Colleen Hoover",
+    "categoryId": "book-collections",
+    "pricePHP": 1100,
+    "featured": true,
+    "isNewArrival": false,
+    "stock": 2,
+    "coverTheme": "rose",
+    "badge": "Collection",
+    "description": "Sample listing for Colleen Hoover Book Collection (28-title listing). Exact edition, book condition, quantity, authenticity and bundle inclusions must be confirmed with FLATTS PH before this can be sold through a real website.",
+    "condition": "Unverified — check listing",
+    "edition": "To be confirmed"
+  },
+  {
+    "id": "rich-dad-poor-dad",
+    "slug": "rich-dad-poor-dad",
+    "title": "Rich Dad Poor Dad",
+    "author": "Robert T. Kiyosaki",
+    "categoryId": "self-help",
+    "pricePHP": 300,
+    "featured": true,
+    "isNewArrival": false,
+    "stock": 9,
+    "coverTheme": "violet",
+    "badge": "Popular pick",
+    "description": "Sample listing for Rich Dad Poor Dad. Exact edition, book condition, quantity, authenticity and bundle inclusions must be confirmed with FLATTS PH before this can be sold through a real website.",
+    "condition": "Unverified — check listing",
+    "edition": "To be confirmed"
+  },
+  {
+    "id": "ikigai",
+    "slug": "ikigai",
+    "title": "Ikigai",
+    "author": "Héctor García & Francesc Miralles",
+    "categoryId": "self-help",
+    "pricePHP": 300,
+    "featured": false,
+    "isNewArrival": false,
+    "stock": 8,
+    "coverTheme": "lotus",
+    "badge": "",
+    "description": "Sample listing for Ikigai. Exact edition, book condition, quantity, authenticity and bundle inclusions must be confirmed with FLATTS PH before this can be sold through a real website.",
+    "condition": "Unverified — check listing",
+    "edition": "To be confirmed"
+  },
+  {
+    "id": "a-little-bit-of-palmistry",
+    "slug": "a-little-bit-of-palmistry",
+    "title": "A Little Bit of Palmistry",
+    "author": "Cassandra Eason",
+    "categoryId": "self-help",
+    "pricePHP": 300,
+    "featured": true,
+    "isNewArrival": true,
+    "stock": 7,
+    "coverTheme": "linen",
+    "badge": "New arrival",
+    "description": "Sample listing for A Little Bit of Palmistry. Exact edition, book condition, quantity, authenticity and bundle inclusions must be confirmed with FLATTS PH before this can be sold through a real website.",
+    "condition": "Unverified — check listing",
+    "edition": "To be confirmed"
+  },
+  {
+    "id": "fathers-and-sons",
+    "slug": "fathers-and-sons",
+    "title": "Fathers and Sons",
+    "author": "Ivan Turgenev",
+    "categoryId": "classics",
+    "pricePHP": 300,
+    "featured": false,
+    "isNewArrival": true,
+    "stock": 6,
+    "coverTheme": "mint",
+    "badge": "New arrival",
+    "description": "Sample listing for Fathers and Sons. Exact edition, book condition, quantity, authenticity and bundle inclusions must be confirmed with FLATTS PH before this can be sold through a real website.",
+    "condition": "Unverified — check listing",
+    "edition": "To be confirmed"
+  },
+  {
+    "id": "paradise-regained",
+    "slug": "paradise-regained",
+    "title": "Paradise Regained",
+    "author": "John Milton",
+    "categoryId": "poetry",
+    "pricePHP": 300,
+    "featured": false,
+    "isNewArrival": true,
+    "stock": 5,
+    "coverTheme": "night",
+    "badge": "New arrival",
+    "description": "Sample listing for Paradise Regained. Exact edition, book condition, quantity, authenticity and bundle inclusions must be confirmed with FLATTS PH before this can be sold through a real website.",
+    "condition": "Unverified — check listing",
+    "edition": "To be confirmed"
+  },
+  {
+    "id": "the-crossing-places",
+    "slug": "the-crossing-places",
+    "title": "The Crossing Places",
+    "author": "Elly Griffiths",
+    "categoryId": "fiction",
+    "pricePHP": 250,
+    "featured": false,
+    "isNewArrival": true,
+    "stock": 6,
+    "coverTheme": "stone",
+    "badge": "New arrival",
+    "description": "Sample listing for The Crossing Places. Exact edition, book condition, quantity, authenticity and bundle inclusions must be confirmed with FLATTS PH before this can be sold through a real website.",
+    "condition": "Unverified — check listing",
+    "edition": "To be confirmed"
+  },
+  {
+    "id": "point-blanc",
+    "slug": "point-blanc",
+    "title": "Point Blanc",
+    "author": "Anthony Horowitz",
+    "categoryId": "fiction",
+    "pricePHP": 300,
+    "featured": false,
+    "isNewArrival": true,
+    "stock": 9,
+    "coverTheme": "aqua",
+    "badge": "New arrival",
+    "description": "Sample listing for Point Blanc. Exact edition, book condition, quantity, authenticity and bundle inclusions must be confirmed with FLATTS PH before this can be sold through a real website.",
+    "condition": "Unverified — check listing",
+    "edition": "To be confirmed"
+  },
+  {
+    "id": "as-you-like-it",
+    "slug": "as-you-like-it",
+    "title": "As You Like It",
+    "author": "William Shakespeare",
+    "categoryId": "classics",
+    "pricePHP": 300,
+    "featured": false,
+    "isNewArrival": true,
+    "stock": 7,
+    "coverTheme": "plum",
+    "badge": "New arrival",
+    "description": "Sample listing for As You Like It. Exact edition, book condition, quantity, authenticity and bundle inclusions must be confirmed with FLATTS PH before this can be sold through a real website.",
+    "condition": "Unverified — check listing",
+    "edition": "To be confirmed"
+  },
+  {
+    "id": "disney-childrens-encyclopedia",
+    "slug": "disney-childrens-encyclopedia",
+    "title": "Disney Children’s Encyclopedia",
+    "author": "Grolier",
+    "categoryId": "childrens-books",
+    "pricePHP": 149,
+    "featured": false,
+    "isNewArrival": false,
+    "stock": 10,
+    "coverTheme": "gold",
+    "badge": "",
+    "description": "Sample listing for Disney Children’s Encyclopedia. Exact edition, book condition, quantity, authenticity and bundle inclusions must be confirmed with FLATTS PH before this can be sold through a real website.",
+    "condition": "Unverified — check listing",
+    "edition": "To be confirmed"
+  },
+  {
+    "id": "jose-rizal-el-fili-bilingual",
+    "slug": "jose-rizal-el-fili-bilingual",
+    "title": "El Filibusterismo — Bilingual Edition",
+    "author": "José Rizal",
+    "categoryId": "philippine-literature",
+    "pricePHP": 4500,
+    "featured": false,
+    "isNewArrival": false,
+    "stock": 1,
+    "coverTheme": "maroon",
+    "badge": "Collector’s pick",
+    "description": "Sample listing for El Filibusterismo — Bilingual Edition. Exact edition, book condition, quantity, authenticity and bundle inclusions must be confirmed with FLATTS PH before this can be sold through a real website.",
+    "condition": "Unverified — check listing",
+    "edition": "To be confirmed"
+  },
+  {
+    "id": "jodi-picoult-collection",
+    "slug": "jodi-picoult-collection",
+    "title": "Jodi Picoult Book Collection",
+    "author": "Jodi Picoult",
+    "categoryId": "book-collections",
+    "pricePHP": 300,
+    "featured": false,
+    "isNewArrival": false,
+    "stock": 0,
+    "coverTheme": "teal",
+    "badge": "",
+    "description": "Sample listing for Jodi Picoult Book Collection. Exact edition, book condition, quantity, authenticity and bundle inclusions must be confirmed with FLATTS PH before this can be sold through a real website.",
+    "condition": "Unverified — check listing",
+    "edition": "To be confirmed"
+  },
+  {
+    "id": "it-ends-with-us",
+    "slug": "it-ends-with-us",
+    "title": "It Ends with Us",
+    "author": "Colleen Hoover",
+    "categoryId": "fiction",
+    "pricePHP": 1200,
+    "featured": false,
+    "isNewArrival": false,
+    "stock": 4,
+    "coverTheme": "blush",
+    "badge": "",
+    "description": "Sample listing for It Ends with Us. Exact edition, book condition, quantity, authenticity and bundle inclusions must be confirmed with FLATTS PH before this can be sold through a real website.",
+    "condition": "Unverified — check listing",
+    "edition": "To be confirmed"
+  }
+];
+const categories=[
+{id:'philippine-literature',label:'Filipino literature',symbol:'✺',bg:'#dfe4d5',ink:'#46634d'},
+{id:'book-collections',label:'Book collections',symbol:'▥',bg:'#e9d8c9',ink:'#995947'},
+{id:'fiction',label:'Fiction & stories',symbol:'✦',bg:'#e4dded',ink:'#6c5680'},
+{id:'self-help',label:'Self-help books',symbol:'☼',bg:'#e6e8cb',ink:'#758354'},
+{id:'classics',label:'Literary classics',symbol:'❦',bg:'#d1e0d5',ink:'#497465'},
+{id:'poetry',label:'Poetry',symbol:'✳',bg:'#f2d9d4',ink:'#ab655e'},
+{id:'historical-literature',label:'History & memoirs',symbol:'◇',bg:'#e7dfcc',ink:'#9e8058'},
+{id:'childrens-books',label:'Children’s books',symbol:'★',bg:'#f0e3b6',ink:'#a88632'}
+];
+const $=sel=>document.querySelector(sel);
+const money=n=>new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP',maximumFractionDigits:0}).format(n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const catName=id=>categories.find(c=>c.id===id)?.label||'Books';
+const cover=(p,cls='')=>`<div class="cover theme-${esc(p.coverTheme)} ${cls}" role="img" aria-label="Concept cover artwork for ${esc(p.title)}"><span class="cover-mark">FLATTS PH · SAMPLE COVER</span><div><span class="cover-title ${p.title.length>22?'long':''}">${esc(p.title.replace(' Book Collection','').replace(' (28-title listing)',''))}</span><div class="cover-ornament"></div></div><span class="cover-author">${esc(p.author)}</span></div>`;
+const productCard=p=>`<article class="product-card"><div class="product-cover-area" data-open="${p.id}" role="button" tabindex="0" aria-label="View ${esc(p.title)}">${p.badge?`<span class="product-ribbon">${esc(p.badge)}</span>`:''}${cover(p)}</div><div class="product-body"><span class="product-category">${esc(catName(p.categoryId))}</span><a class="product-name" href="#product/${p.id}">${esc(p.title)}</a><p class="product-author">${esc(p.author)}</p><div class="product-bottom"><span class="price">${money(p.pricePHP)}</span><button class="add-btn" data-add="${p.id}" aria-label="Add ${esc(p.title)} to bag" ${p.stock===0?'disabled title="Unavailable in demo"':''}>${p.stock?'＋':'×'}</button></div></div></article>`;
+const productById=id=>products.find(p=>p.id===id);
+let cart=[];try{const raw=JSON.parse(localStorage.getItem('flattsph.preview.cart.v1')||'[]');if(Array.isArray(raw))cart=raw.filter(x=>productById(x.id)&&Number.isInteger(x.qty)&&x.qty>0&&productById(x.id).stock>0).map(x=>({...x,qty:Math.min(x.qty,productById(x.id).stock)}));}catch(e){}
+const saveCart=()=>{try{localStorage.setItem('flattsph.preview.cart.v1',JSON.stringify(cart))}catch(e){}updateCart()};
+const cartQty=()=>cart.reduce((s,x)=>s+x.qty,0);
+const cartTotal=()=>cart.reduce((s,x)=>s+productById(x.id).pricePHP*x.qty,0);
+const add=id=>{const p=productById(id);if(!p||p.stock===0)return;const e=cart.find(x=>x.id===id);if(e){if(e.qty>=p.stock){showToast('Demo stock limit reached');return}e.qty++}else cart.push({id,qty:1});saveCart();showToast('Added to your book bag');};
+const adjust=(id,d)=>{const e=cart.find(x=>x.id===id);if(!e)return;const stock=productById(id).stock;e.qty=Math.min(stock,e.qty+d);if(e.qty<1)cart=cart.filter(x=>x.id!==id);saveCart()};
+const remove=id=>{cart=cart.filter(x=>x.id!==id);saveCart()};
+const updateCart=()=>{$('#cartCount').textContent=cartQty();$('#cartHeadCount').textContent=`(${cartQty()})`;$('#cartItems').innerHTML=cart.length?cart.map(x=>{const p=productById(x.id);return `<div class="cartline">${cover(p)}<div style="flex:1"><strong>${esc(p.title)}</strong><small>${money(p.pricePHP)} each · Demo price</small><div class="qty"><button data-adjust="${x.id}|-1" aria-label="Decrease quantity">−</button><b>${x.qty}</b><button data-adjust="${x.id}|1" aria-label="Increase quantity" ${x.qty>=p.stock?'disabled':''}>+</button><button class="remove" data-remove="${x.id}">Remove</button></div></div></div>`}).join(''):`<div class="empty" style="border:0;padding:55px 4px"><h3>Your book bag is empty.</h3><p>All good stories begin with a first find.</p><button class="btn dark" id="emptyShop">Browse the shelves</button></div>`;$('#cartFoot').innerHTML=`<div class="subtotal"><span>Sample subtotal</span><span>${money(cartTotal())}</span></div><small>Shipping, taxes and payment are not calculated. This demo takes no orders.</small><button id="checkoutOpen" class="btn primary full" ${!cart.length?'disabled':''}>Preview checkout →</button>`};
+let previousFocus=null;
+const openOverlay=id=>{closeAll();previousFocus=document.activeElement;$('#backdrop').classList.add('show');$(id).classList.add(id==='#cartDrawer'?'open':'open');document.body.style.overflow='hidden';$(id).querySelector('button')?.focus()};
+const closeAll=()=>{$('#backdrop').classList.remove('show');$('#cartDrawer').classList.remove('open');$('#productDialog').classList.remove('open');$('#checkoutDialog').classList.remove('open');document.body.style.overflow='';if(previousFocus?.focus)previousFocus.focus()};
+let toastTimer;const showToast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300)};
+const openProduct=id=>{const p=productById(id);if(!p)return;$('#quickview').innerHTML=`<div class="quick-art">${cover(p)}</div><div class="quick-info"><span class="overline">${esc(catName(p.categoryId))} · Sample listing</span><h2>${esc(p.title)}</h2><p>By ${esc(p.author)}</p><div class="price">${money(p.pricePHP)}</div><p>${esc(p.description)}</p><p><strong>Condition:</strong> Please verify with seller<br/><strong>Edition & inclusions:</strong> To be confirmed<br/><strong>Demo availability:</strong> ${p.stock?`${p.stock} sample unit${p.stock===1?'':'s'}`:'Unavailable'}</p><button class="btn primary" data-add="${p.id}" ${p.stock===0?'disabled':''}>${p.stock?'Add to bag ＋':'Unavailable in demo'}</button><div class="demo-note">Sample artwork, listing and stock. This does not create a real order.</div></div>`;openOverlay('#productDialog')};
+const openCheckout=()=>{if(!cart.length){showToast('Add a book first');return}$('#checkoutContent').innerHTML=`<h2>A better way to browse. <em style="font-style:italic;color:var(--copper-dark)">Just a demo.</em></h2><p>Explore the checkout flow without placing an order. Your form details stay in this page only and are not transmitted or saved.</p><form id="checkoutForm"><div class="checkout-grid"><div><span class="overline">01 · Contact information</span><div class="field-grid"><div class="field"><label for="firstName">First name *</label><input id="firstName" required autocomplete="off"/></div><div class="field"><label for="lastName">Last name *</label><input id="lastName" required autocomplete="off"/></div><div class="field"><label for="email">Email *</label><input id="email" type="email" required autocomplete="off"/></div><div class="field"><label for="phone">Mobile number *</label><input id="phone" type="tel" pattern="[0-9+ -]{10,16}" required placeholder="09xx xxx xxxx" autocomplete="off"/></div></div><span class="overline" style="margin:18px 0 12px">02 · Delivery address (demo)</span><div class="field-grid"><div class="field wide"><label for="street">House no. and street *</label><input id="street" required autocomplete="off"/></div><div class="field"><label for="barangay">Barangay *</label><input id="barangay" required autocomplete="off"/></div><div class="field"><label for="city">City / municipality *</label><input id="city" required autocomplete="off"/></div><div class="field"><label for="province">Province *</label><input id="province" required autocomplete="off"/></div><div class="field"><label for="postal">Postal code *</label><input id="postal" required pattern="[0-9]{4}" placeholder="4 digits" autocomplete="off"/></div></div></div><aside class="checkout-total"><h3>Your bag</h3>${cart.map(x=>`<p><span>${esc(productById(x.id).title)} × ${x.qty}</span><b>${money(productById(x.id).pricePHP*x.qty)}</b></p>`).join('')}<hr/><p><span>Items subtotal</span><b>${money(cartTotal())}</b></p><p><span>Shipping</span><span>Not calculated</span></p><div class="demo-note">No payment fields, no shipping promise, no order processing.</div><button class="btn primary full" style="margin-top:18px" type="submit">Complete demo checkout →</button></aside></div></form>`;openOverlay('#checkoutDialog')};
+const completeCheckout=()=>{$('#checkoutContent').innerHTML=`<div class="demo-confirm"><div class="checkmark">✓</div><span class="overline" style="justify-content:center">Preview completed</span><h2>That’s the experience.</h2><p><strong>No order was placed. No payment was collected.</strong> Your entered contact and address details were not saved or sent anywhere. Your sample bag remains available for another demo.</p><button class="btn dark" id="finishDemo">Back to browsing →</button></div>`};
+const getFilter=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('shop/'))return h.split('/')[1];return 'all'};
+const searchValue=()=>new URLSearchParams(location.hash.split('?')[1]||'').get('q')||'';
+let sort='featured',maxPrice=6000;
+const renderShop=()=>{const category=getFilter(),q=searchValue().trim().toLowerCase();$('#shopTitle').textContent=category==='all'?'Browse all books.':catName(category)+'.';$('#headerSearch').value=q;$('#sortSelect').value=sort;$('#priceSlider').value=maxPrice;$('#priceLabel').textContent=maxPrice===6000?'Any price':`Up to ${money(maxPrice)}`;$('#filterList').innerHTML=`<button class="filter-item ${category==='all'?'selected':''}" data-cat="all">All books</button>`+categories.map(c=>`<button class="filter-item ${category===c.id?'selected':''}" data-cat="${c.id}">${esc(c.label)}</button>`).join('');$('#mobileCategory').innerHTML=`<option value="all">All books</option>`+categories.map(c=>`<option value="${c.id}" ${category===c.id?'selected':''}>${esc(c.label)}</option>`).join('');let list=products.filter(p=>(category==='all'||p.categoryId===category)&&p.pricePHP<=maxPrice&&(!q||[p.title,p.author,catName(p.categoryId)].join(' ').toLowerCase().includes(q)));if(sort==='price-asc')list.sort((a,b)=>a.pricePHP-b.pricePHP);if(sort==='price-desc')list.sort((a,b)=>b.pricePHP-a.pricePHP);if(sort==='title')list.sort((a,b)=>a.title.localeCompare(b.title));if(sort==='featured')list.sort((a,b)=>Number(b.featured)-Number(a.featured));$('#resultCount').textContent=`${list.length} sample book${list.length===1?'':'s'} to explore${q?` for “${q}”`:''}.` ;$('#allGrid').innerHTML=list.map(productCard).join('');$('#noResults').classList.toggle('hidden',!!list.length)};
+const renderHome=()=>{$('#categories').innerHTML=categories.slice(0,6).map(c=>`<a href="#shop/${c.id}" class="cat-card"><span class="cat-art" style="background:${c.bg};color:${c.ink}">${c.symbol}</span><span>${esc(c.label)}</span></a>`).join('');$('#featuredGrid').innerHTML=products.filter(p=>p.featured).slice(0,8).map(productCard).join('');$('#newGrid').innerHTML=products.filter(p=>p.isNewArrival).slice(0,4).map(productCard).join('');$('#heroBooks').innerHTML=`<div class="hero-book one">${cover(products[0],'') }</div><div class="hero-book two">${cover(products[3],'')}</div><div class="hero-book three">${cover(products[8],'')}</div>`;$('#storyArt').innerHTML=cover(products[9])+cover(products[11],'second')};
+const genericPages={about:['About FLATTS PH','Books worth finding.','FLATTS PH is building an independent space for readers to discover Filipino literature, classics, contemporary fiction, personal growth reads and collections. This site is a concept based on the shop’s current assortment, not a statement about its founding history or verified operations.'],contact:['Contact the shop','A conversation starts here.','Owner contact email, mobile number, business address and support hours need to be supplied and verified before the website accepts purchases. For now, the existing Shopee storefront is available as a reference.'],shipping:['Shipping and delivery','Draft policy — owner review required.','Delivery coverage, couriers, rates, processing times and shipping estimates have not yet been confirmed. No shipping promises are made by this frontend demo.'],returns:['Returns and refunds','Draft policy — owner review required.','Returns, refunds, cancellations, damages and dispute handling terms must be finalized in accordance with applicable Philippine consumer laws before accepting orders.'],privacy:['Privacy notice','Draft policy — owner review required.','This interactive concept does not send checkout information to a server. It stores only product IDs and quantities in localStorage to remember a demo cart. A real shop needs its own verified privacy policy and secure personal data handling.']};
+const renderRoute=()=>{closeAll();const path=location.hash.slice(1).split('?')[0]||'home';$('#homeView').classList.toggle('hidden',path!=='home');$('#shopView').classList.toggle('hidden',!path.startsWith('shop'));$('#genericView').classList.toggle('hidden',!(path in genericPages));$('#navHome').classList.toggle('active',path==='home');$('#navShop').classList.toggle('active',path.startsWith('shop'));$('#mobilePanel').classList.remove('open');$('#menuToggle').setAttribute('aria-expanded','false');if(path.startsWith('shop'))renderShop();if(path in genericPages){const [eyebrow,title,body]=genericPages[path];$('#genericContent').innerHTML=`<span class="overline">${esc(eyebrow)}</span><h1>${esc(title)}</h1><p>${esc(body)}</p><div class="demo-note">This page is an owner-verification placeholder, not a real shop policy or contact statement.</div><p><a class="btn dark" href="#shop">Explore books →</a></p>`}if(path.startsWith('product/')){const id=path.slice(8);location.hash='#shop';setTimeout(()=>openProduct(id),20)}window.scrollTo({top:0,behavior:'instant'})};
+renderHome();updateCart();renderRoute();
+window.addEventListener('hashchange',renderRoute);
+document.addEventListener('click',e=>{const addBtn=e.target.closest('[data-add]');if(addBtn){e.preventDefault();add(addBtn.dataset.add);return}const open=e.target.closest('[data-open]');if(open){openProduct(open.dataset.open);return}const adj=e.target.closest('[data-adjust]');if(adj){const [id,d]=adj.dataset.adjust.split('|');adjust(id,Number(d));return}const rem=e.target.closest('[data-remove]');if(rem){remove(rem.dataset.remove);return}const cat=e.target.closest('[data-cat]');if(cat){location.hash=cat.dataset.cat==='all'?'#shop':'#shop/'+cat.dataset.cat;if(cat.dataset.cat==='all'&&location.hash==='#shop')renderShop();return}if(e.target.id==='checkoutOpen'){openCheckout();return}if(e.target.id==='emptyShop'){closeAll();location.hash='#shop';return}if(e.target.id==='finishDemo'){closeAll();location.hash='#shop';return}});
+$('#headerSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();location.hash='#shop?q='+encodeURIComponent(e.target.value.trim());if(location.hash.startsWith('#shop'))renderRoute()}});
+$('#searchIcon').onclick=()=>{const q=prompt('Search books or authors (demo):','');if(q!==null){location.hash='#shop?q='+encodeURIComponent(q);renderRoute()}};
+$('#menuToggle').onclick=()=>{const p=$('#mobilePanel');p.classList.toggle('open');$('#menuToggle').setAttribute('aria-expanded',String(p.classList.contains('open')))};
+$('#cartIcon').onclick=()=>openOverlay('#cartDrawer');$('#cartClose').onclick=closeAll;$('#productClose').onclick=closeAll;$('#checkoutClose').onclick=closeAll;$('#backdrop').onclick=closeAll;
+$('#sortSelect').onchange=e=>{sort=e.target.value;renderShop()};$('#priceSlider').oninput=e=>{maxPrice=Number(e.target.value);renderShop()};$('#mobileCategory').onchange=e=>location.hash=e.target.value==='all'?'#shop':'#shop/'+e.target.value;$('#clearFilters').onclick=()=>{maxPrice=6000;sort='featured';location.hash='#shop';renderShop()};
+document.addEventListener('submit',e=>{if(e.target.id==='checkoutForm'){e.preventDefault();if(e.target.reportValidity())completeCheckout()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-open]')){e.preventDefault();openProduct(e.target.dataset.open)}if(e.key==='Tab'&&$('#backdrop').classList.contains('show')){const root=$('#productDialog').classList.contains('open')?$('#productDialog'):$('#checkoutDialog').classList.contains('open')?$('#checkoutDialog'):$('#cartDrawer');const focusables=[...root.querySelectorAll('button:not(:disabled),a[href],input,select')].filter(x=>x.offsetParent!==null);if(!focusables.length)return;const first=focusables[0],last=focusables.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+</script>
+</body></html>
